@@ -1,0 +1,60 @@
+---
+title: Exam 1
+subtitle: Duke University - STA 199 - Fall 2025
+author: Replace this text with your name and add your initials in the blank below
+format: pdf
+---
+
+------------------------------------------------------------------------
+
+> I hereby state that I have not communicated with or gained information in any way from my classmates or any other humans other than Dr. Mine Çetinkaya-Rundel during this exam, that all work is my own, and that I have properly cited any non-course resources I have used.
+
+> Initials: \_\_\_\_\_
+
+------------------------------------------------------------------------
+
+\vspace{2cm}
+
+Load packages:
+
+```{r}
+#| label: load-packages
+#| message: false
+library(tidyverse)
+library(readxl)
+library(janitor)
+```
+
+{{< pagebreak >}}
+
+## Question 1 - Import and inspect (6 points)
+
+### Part a.
+
+Remove this text and add your response to Question 1, part a here.
+
+### Part b.
+
+Remove this text and add your response to Question 1, part b here.
+
+{{< pagebreak >}}
+
+## Question 2 - Summarize (8 points)
+
+### Part a.
+
+Remove this text and add your response to Question 2, part a here.
+
+### Part b.
+
+Remove this text and add your response to Question 2, part b here.
+
+### Part c.
+
+Remove this text and add your response to Question 2, part c here.
+
+{{< pagebreak >}}
+
+## Question 3 - Recreate (6 points)
+
+Remove this text and add your response to Question 3 here.
