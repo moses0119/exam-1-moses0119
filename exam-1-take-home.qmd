@@ -120,11 +120,25 @@ drafted_combine <- nba_draft |>
   left_join(nba_combine)
 
 ggplot(drafted_combine, aes(x = weight_lbs, y = three_quarter_sprint_sec)) +
-  geom_point() +
+  geom_point(aes(color = affiliation == "Duke")) +
   labs(
-    title = "Relationship Between Weight and 3 Quarter Sprint Time for 2025 NBA Draftees",
+    title = "Weight and 3 Quarter Sprint Time for 2025 NBA Draftees",
+    subtitle = "59 Players Drafted",
     x = "Weight (lbs)",
     y = "3 Quarter Sprint Time (Sec)"
+  ) +
+  scale_color_manual(values = c("TRUE" = "#00539B", "FALSE" = "gray50")) +
+  theme_minimal() +
+  scale_x_continuous(breaks = seq(160, 280, by = 20)) +
+  theme(legend.position = "none") +
+  geom_label(
+    data = subset(drafted_combine, affiliation == "Duke"),
+    aes(label = player),
+    vjust = -0.25,
+    color = "#00539B",
+    label.size = 0.2,
+    size = 3
   )
-  theme_minimal()
+
+#consulted ChatGPT regarding how to specifically color and add names for the points of the Duke NBA players (link: https://chatgpt.com/share/68def3b8-c4e8-8008-9d4e-c9c3c375772c)
 ```
