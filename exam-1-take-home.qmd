@@ -1,7 +1,7 @@
 ---
 title: Exam 1
 subtitle: Duke University - STA 199 - Fall 2025
-author: Replace this text with your name and add your initials in the blank below
+author: Moses Sungheum Cho
 format: pdf
 ---
 
@@ -9,7 +9,7 @@ format: pdf
 
 > I hereby state that I have not communicated with or gained information in any way from my classmates or any other humans other than Dr. Mine Çetinkaya-Rundel during this exam, that all work is my own, and that I have properly cited any non-course resources I have used.
 
-> Initials: \_\_\_\_\_
+> Initials: MSC
 
 ------------------------------------------------------------------------
 
@@ -31,11 +31,44 @@ library(janitor)
 
 ### Part a.
 
-Remove this text and add your response to Question 1, part a here.
+```{r}
+#| label: import-data
+
+nba_combine <- read_excel(
+  "data/nba-draft-combine-2526.xlsx",
+  sheet = 1,
+  skip = 3,
+  na = c("-", "-%")
+  ) |>
+clean_names(case = 'snake')
+
+nba_draft <- read_excel(
+  "data/nba-draft-combine-2526.xlsx",
+  sheet = 2
+  ) |>
+clean_names(case = 'snake')
+
+nba_combine
+nba_draft
+
+#asked ChatGPT about how to convert the "-" into NA (chatlog: https://chatgpt.com/share/68ded15b-02bc-8008-9403-788a794ed560)
+```
 
 ### Part b.
 
-Remove this text and add your response to Question 1, part b here.
+From the 'undrafted' tibble, we can see that there were 27 prospects who participated in the 2025 NBA Combine but ended up undrafted. On the other hand, the 'no_combine" tibble shows that there 7 picked players from the 2025 NBA Draft who did not participate in the 2025 Draft Combine.
+
+```{r}
+#| label: using anti-join
+undrafted <- nba_combine |>
+  anti_join(nba_draft)
+
+no_combine <- nba_draft |>
+  anti_join(nba_combine)
+
+undrafted
+no_combine
+```
 
 {{< pagebreak >}}
 
@@ -43,18 +76,55 @@ Remove this text and add your response to Question 1, part b here.
 
 ### Part a.
 
-Remove this text and add your response to Question 2, part a here.
-
+```{r}
+#| label: mean weight per pos
+mean_weight_position <- nba_combine |>
+  group_by(pos) |>
+  mutate(
+    mean_weight = mean(weight_lbs, na.rm = TRUE),
+    median_weight = median(weight_lbs, na.rm = TRUE)
+  ) |>
+  count(mean_weight, median_weight, pos) |>
+  arrange(desc(mean_weight))
+mean_weight_position
+```
 ### Part b.
 
-Remove this text and add your response to Question 2, part b here.
+For the 'mean_weight_position' tibble, I would utilize a boxplot to compare the distribution of mean weight with all 7 positions. I made this decision because boxplots are the best way to visualize the distribution of 1 numerical variable (which is weight_lb) across different categorical variables (which are the seven basketball positions).
+
+```{r}
+#| label: boxplot of mean weight per pos
+ggplot(nba_combine, aes(x = weight_lbs, y = pos, fill = pos)) +
+  geom_boxplot(alpha = 0.5) +
+  labs(
+    title = "Distribution of Weight Across Different Basketball Positions",
+    subtitle = "From 79 Participants in the 2025 NBA Draft Combine",
+    x = "Weight (lbs)",
+    y = "Position"
+    ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
 
 ### Part c.
 
-Remove this text and add your response to Question 2, part c here.
+Based on tibble, I can see that Point Guard have the lightest mean and median weight among the seven position with 183.688 lbs and 183.4 lbs respectively. On the other hand, Centers have the heaviest mean and median weight with 247.127 lbs and 252.6 lbs respectively. Additionally, the boxplot shows that the Small Forward/Power Forward position (including outliers) have the highest range with weight with 66.2 lbs.
 
 {{< pagebreak >}}
 
 ## Question 3 - Recreate (6 points)
 
-Remove this text and add your response to Question 3 here.
+```{r}
+#| label: recreating scatterplot
+drafted_combine <- nba_draft |>
+  left_join(nba_combine)
+
+ggplot(drafted_combine, aes(x = weight_lbs, y = three_quarter_sprint_sec)) +
+  geom_point() +
+  labs(
+    title = "Relationship Between Weight and 3 Quarter Sprint Time for 2025 NBA Draftees",
+    x = "Weight (lbs)",
+    y = "3 Quarter Sprint Time (Sec)"
+  )
+  theme_minimal()
+```
