@@ -9,7 +9,7 @@
 reported to the Office of Student Conduct & Community Standards. All
 work on this exam must be your own.**
 
-1.  You have until 5 pm on Friday, October 11, to complete the take-home
+1.  You have until 12 pm on Saturday, October 4, to complete the take-home
     portion of your exam. Submit your work by pushing your answers to
     your GitHub repo as well as uploading your PDF to Gradescope by the
     deadline.
