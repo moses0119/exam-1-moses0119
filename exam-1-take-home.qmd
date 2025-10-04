@@ -108,7 +108,7 @@ ggplot(nba_combine, aes(x = weight_lbs, y = pos, fill = pos)) +
 
 ### Part c.
 
-Based on tibble, I can see that Point Guard have the lightest mean and median weight among the seven position with 183.688 lbs and 183.4 lbs respectively. On the other hand, Centers have the heaviest mean and median weight with 247.127 lbs and 252.6 lbs respectively. Additionally, the boxplot shows that the Small Forward/Power Forward position (including outliers) have the highest range with weight with 66.2 lbs.
+Based on tibble, I can see that Point Guard (PG) has the lightest mean and median weight among the seven position with 183.688 lbs and 183.4 lbs respectively. On the other hand, Center (C) has the heaviest mean and median weight with 247.127 lbs and 252.6 lbs respectively. Additionally, the boxplot shows that the Small Forward/Power Forward (SF-PF) position (including outliers) have the highest range of weight with 66.2 lbs.
 
 {{< pagebreak >}}
 
@@ -140,5 +140,5 @@ ggplot(drafted_combine, aes(x = weight_lbs, y = three_quarter_sprint_sec)) +
     size = 3
   )
 
-#consulted ChatGPT regarding how to specifically color and add names for the points of the Duke NBA players (link: https://chatgpt.com/share/68def3b8-c4e8-8008-9d4e-c9c3c375772c)
+#consulted ChatGPT regarding how to specifically color and add names for the Duke NBA players (link: https://chatgpt.com/share/68def3b8-c4e8-8008-9d4e-c9c3c375772c)
 ```
