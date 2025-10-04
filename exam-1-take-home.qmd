@@ -120,7 +120,7 @@ drafted_combine <- nba_draft |>
   left_join(nba_combine)
 
 ggplot(drafted_combine, aes(x = weight_lbs, y = three_quarter_sprint_sec)) +
-  geom_point(aes(color = affiliation == "Duke")) +
+  geom_point(aes(color = affiliation == "Duke"), na.rm = TRUE) +
   labs(
     title = "Weight and 3 Quarter Sprint Time for 2025 NBA Draftees",
     subtitle = "59 Players Drafted",
